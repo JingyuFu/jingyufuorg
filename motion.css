@@ -1,0 +1,126 @@
+/* A fixed rail above and below the moving pages. */
+:root{
+  --accent:var(--red);--accent-text:#ff6960;--plate:#201e20;
+  --shade:21 21 23;--wash:202 35 29;--title:#f4f5f7;--mist:#ffc0ba;
+  --edge-shadow:#0009;--edge:#632e2c;--paper:#453537;
+}
+[data-theme=light]{
+  --accent-text:#1452ac;--plate:#fafbff;
+  --shade:242 242 238;--wash:19 90 197;--title:#073f92;--mist:#174c97;
+  --edge-shadow:#092f5c50;--edge:#9db9df;--paper:#e5edf8;
+}
+main{position:absolute;inset:var(--nav) 0 var(--foot);overflow:clip;isolation:isolate}
+.camera,.scene{width:100%;height:100%;position:relative}
+.camera{transition:transform var(--travel,0ms) cubic-bezier(.59,.025,.22,1)}
+.camera.moving{will-change:transform}
+.scene{overflow:clip}
+.scene>.screen{inset:calc(0px - var(--nav)) 0 calc(0px - var(--foot));visibility:visible}
+.scene>#about{inset:calc(0px - var(--nav)) 0 calc(0px - var(--foot))}
+
+.screen{background:var(--bg)}
+.screen:not(#experience),.feature{
+  background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(0deg,var(--grid) 1px,transparent 1px);
+  background-size:clamp(52px,4.4vw,90px) clamp(52px,4.4vw,90px);background-position:center;
+}
+#experience{background:var(--bg)}
+/* Soften the leading edge of the video while it passes behind the pixels. */
+#experience:before{content:"";position:absolute;inset:var(--nav) 0 auto;height:17vh;z-index:3;pointer-events:none;
+  background:linear-gradient(var(--bg) 2%,transparent);opacity:0;transition:opacity .24s}
+.lifting #experience:before{opacity:1;transition:none}
+.feature{background-color:var(--bg);--a:90deg;overflow:hidden}
+.feature.mech{--a:270deg}
+.scenery{z-index:-3;overflow:hidden;pointer-events:none}
+.r6 .scenery{left:13%;width:98%;top:var(--nav)}
+.r6 .backdrop{object-position:50% 0}
+.backdrop{transform-origin:55% 45%;filter:saturate(.82)}
+.reel{opacity:0;transition:opacity .26s}
+.reel.running{opacity:1}
+.feature:after{
+  pointer-events:none;
+  background:linear-gradient(var(--a),var(--bg) 4%,rgb(var(--shade)/.98) 17%,rgb(var(--shade)/.84) 32%,rgb(var(--shade)/.35) 48%,transparent 65%),
+    linear-gradient(0deg,var(--bg) 8%,rgb(var(--shade)/.8) 19%,transparent 44%,transparent 75%,rgb(var(--shade)/.5) 94%),
+    linear-gradient(var(--a),transparent 36%,rgb(var(--wash)/.09) 75%,rgb(var(--wash)/.22));
+}
+[data-theme=light] .feature:after{
+  background:linear-gradient(var(--a),var(--bg) 4%,rgb(var(--shade)/.99) 17%,rgb(var(--shade)/.93) 30%,rgb(var(--shade)/.53) 46%,transparent 64%),
+    linear-gradient(0deg,var(--bg) 9%,rgb(var(--shade)/.84) 18%,transparent 45%,transparent 71%,rgb(var(--shade)/.5) 93%),
+    linear-gradient(var(--a),transparent 42%,rgb(var(--wash)/.08) 85%,rgb(var(--wash)/.18));
+}
+.feature .fx{pointer-events:none;z-index:-2;overflow:hidden}
+.feature .fx i{position:absolute}
+.r6 .fx{background:repeating-linear-gradient(0deg,transparent 0 3px,#080d1612 3px 4px)}
+.r6 .fx i:first-child{
+  height:100%;width:22%;top:0;left:0;
+  background:linear-gradient(90deg,transparent,rgb(var(--wash)/.15) 98%,rgb(var(--wash)/.6) 99%,transparent);
+  animation:sweep 6s 1s ease-in-out infinite both;
+}
+@keyframes sweep{
+  0%{transform:translateX(-90%) skewX(-22deg)}
+  52%,100%{transform:translateX(550%) skewX(-22deg)}
+}
+.r6 .scenery{animation:camera 14s ease-in-out infinite alternate}
+@keyframes camera{from{transform:scale(1.035) translate(-.5%,0)}to{transform:scale(1.105) translate(1.4%,1.45%)}}
+.r6 .wordmark{animation:lockOn 5.8s steps(1,end) infinite}
+@keyframes lockOn{
+  0%,4%,100%{transform:none}
+  1%{transform:translateX(-4px);filter:drop-shadow(6px 0 var(--accent))}
+  2.5%{transform:translateX(2px);filter:none}
+}
+.wordmark{display:block;position:relative}
+.wordmark .job-logo{filter:brightness(0) invert(.97)}
+[data-theme=light] .wordmark .job-logo{filter:brightness(0) saturate(100%) invert(19%) sepia(98%) saturate(1787%) hue-rotate(199deg) brightness(89%)}
+.wordmark .job-logo.shine{
+  position:absolute;inset:0;filter:brightness(0) saturate(100%) invert(45%) sepia(81%) saturate(1439%) hue-rotate(328deg);
+  clip-path:inset(0 100% 0 0);animation:shine 4.8s .64s ease-in-out infinite;
+}
+[data-theme=light] .wordmark .job-logo.shine{filter:brightness(0) invert(63%) sepia(79%) saturate(1078%) hue-rotate(181deg)}
+@keyframes shine{
+  0%{clip-path:polygon(-35% 0,-13% 0,-23% 100%,-45% 100%)}
+  40%,100%{clip-path:polygon(118% 0,140% 0,130% 100%,108% 100%)}
+}
+.mech .scenery{animation:mechPan 8s ease-in-out infinite alternate}
+@keyframes mechPan{from{transform:scale(1.03) translateX(-1%)}to{transform:scale(1.14) translate(2%,1.8%)}}
+[data-theme=light] .mech .backdrop,[data-theme=light] .option:nth-child(2) img{filter:grayscale(1) brightness(1.22) sepia(.95) hue-rotate(175deg) saturate(3.4)}
+.mech .fx{background:repeating-linear-gradient(115deg,transparent 0 180px,rgb(var(--wash)/.35) 181px 182px)}
+.mech .fx i{height:100%;width:8%;background:rgb(var(--wash)/.22);animation:mechScan 5s ease infinite;box-shadow:-12px 0 0 -1px rgb(var(--wash)/.45)}
+.mech .fx i+i{width:3%;animation-delay:.22s}
+@keyframes mechScan{0%{transform:translateX(108vw) skew(-25deg)}65%,100%{transform:translateX(-40vw) skew(-25deg)}}
+.mech .wordmark{animation:imprint 4.4s ease infinite}
+@keyframes imprint{0%,100%{text-shadow:5px 0 var(--accent)}46%{text-shadow:1px 0 var(--accent)}55%{text-shadow:10px 0 var(--accent)}}
+.ink .scenery{animation:camera 10s ease-in-out infinite alternate-reverse}
+.ink .fx{background:radial-gradient(ellipse at 67% 42%,rgb(var(--wash)/.29),transparent 55%);animation:breathe 4.6s infinite alternate}
+@keyframes breathe{to{opacity:.1}}
+.ink .wordmark{animation:floatTitle 5s ease-in-out infinite}
+@keyframes floatTitle{0%,100%{transform:translateY(-4px) rotate(-.4deg)}50%{transform:translateY(6px) rotate(.6deg)}}
+.company{color:var(--accent-text)}
+.job-meta{font-weight:550}
+.job-meta span+span{color:var(--ink);opacity:.87}
+.option{border-color:var(--stroke);color:var(--ink);background:var(--bg);transition:transform .28s,border-color .28s}
+.option:before{background:rgb(var(--shade)/.66)}
+.option span{text-shadow:0 0 9px var(--bg),0 0 3px var(--bg)}
+.option[aria-pressed=true],.option:hover{color:var(--ink)}
+.option:hover:before,.option[aria-pressed=true]:before{background:rgb(var(--shade)/.48)}
+.option[aria-pressed=true] img{animation:preview 6.3s ease-in-out infinite alternate}
+@keyframes preview{to{transform:scale(1.2) translateX(-2%)}}
+.option:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
+@media (max-aspect-ratio:1/1) and (min-height:600px),(max-width:730px){
+  .r6 .scenery{left:0;width:100%}
+  .feature .scenery{bottom:19%}
+  .feature.r6 .backdrop{object-position:54% 48%}
+  .feature:after,[data-theme=light] .feature:after{
+    background:linear-gradient(0deg,var(--bg) 20%,rgb(var(--shade)/.95) 40%,rgb(var(--shade)/.54) 57%,transparent 77%,rgb(var(--shade)/.42)),
+    linear-gradient(65deg,var(--bg) 26%,transparent 63%),linear-gradient(0deg,transparent 52%,rgb(var(--wash)/.14))
+  }
+}
+@media(max-width:730px){
+  .job-meta span+span{padding-left:10px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .feature .scenery{bottom:0}
+  .feature:after,[data-theme=light] .feature:after{background:linear-gradient(90deg,var(--bg),rgb(var(--shade)/.88) 30%,transparent 72%,rgb(var(--shade)/.56))}
+  .job{max-width:58vw}
+  .job-meta{font-size:.83rem}
+  .feature .job .action{height:36px}
+  .mech h2,[lang=en] .mech h2{font-size:min(8vw,14vh)}
+}
+

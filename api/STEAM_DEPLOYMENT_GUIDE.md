@@ -1,110 +1,24 @@
-# 🚀 Steam Integration - Vercel Serverless Function 部署指南
+# Steam 数据接口
 
-## 📦 方案优势
-✅ **不依赖第三方CORS代理** - 100%可靠
-✅ **API Key 更安全** - 存储在环境变量中
-✅ **不会被限流** - 使用自己的服务器
-✅ **完全免费** - Vercel 免费套餐足够使用
+个人主页用 `content.js` 中的游玩数据展示“游戏经历”。页面暂时不调用此接口，后续可以在 `menus.js` 中接入。静态网页本身可以离线使用，实时数据需要服务器端函数。
 
----
+## 在 Vercel 中配置
 
-## 📁 文件结构
+1. 在项目的 Settings → Environment Variables 中为需要的环境设置 `STEAM_API_KEY`。请使用新密钥，不要复用旧版源码中的密钥。
+2. `STEAM_ID` 可选。默认值是主页中 Steam 个人资料链接对应的公开 ID。更换账号时请同步更新 `content.js`。
+3. 环境变量变更后需要重新部署才会生效。不要将密钥写入前端、Git 仓库或请求示例。
 
-你的项目应该有这个结构：
+[Steam 密钥管理](https://steamcommunity.com/dev/apikey) · [Vercel 环境变量](https://vercel.com/docs/environment-variables/managing-environment-variables) · [Vercel Node.js 函数](https://vercel.com/docs/functions/runtimes/node-js)
 
-```
-portfolio/
-├── api/
-│   └── steam.js          ← Vercel Serverless Function
-├── index.html            ← 你的主页面（需要更新JavaScript部分）
-└── images/
-    └── ...
-```
+## 查询
 
----
+以下 GET 路径均由 `api/steam.js` 处理，成功时保留 Steam 的 JSON 结构。
 
-## 🔧 部署步骤
+| 路径 | 内容 |
+| --- | --- |
+| `/api/steam?endpoint=profile` | 公开个人资料 |
+| `/api/steam?endpoint=level` | Steam 等级 |
+| `/api/steam?endpoint=games` | 游戏库与游玩时长 |
+| `/api/steam?endpoint=recent` | 最近游玩的游戏，最多 50 款 |
 
-### 第1步：创建 api 文件夹
-
-在你的项目根目录创建 `api` 文件夹，把 `steam-api-proxy.js` 文件放进去，重命名为 `steam.js`
-
-```
-portfolio/
-└── api/
-    └── steam.js    ← 这个文件
-```
-
-### 第2步：更新 index.html
-
-在你的 `index.html` 文件末尾，找到 Steam API 的 `<script>` 部分，替换为新版本的代码（使用本地 /api/steam endpoint）
-
-### 第3步：提交到 GitHub
-
-```bash
-# 使用 GitHub Desktop：
-1. 添加 api/steam.js 文件
-2. 更新 index.html
-3. Commit: "Add Vercel serverless function for Steam API"
-4. Push to GitHub
-```
-
-### 第4步：Vercel 自动部署
-
-- Vercel 会自动检测到 `api/` 文件夹
-- 自动部署 Serverless Functions
-- 约30秒完成
-
-### 第5步：（可选）设置环境变量
-
-在 Vercel Dashboard:
-1. 进入你的项目
-2. Settings → Environment Variables
-3. 添加：
-   - `STEAM_API_KEY` = `你的Steam API Key`
-   - `STEAM_ID` = `76561198313678147`
-
-**注意：** 如果不设置，会使用代码中的默认值（已经写好了你的ID和Key）
-
----
-
-## ✅ 测试
-
-部署完成后访问：
-- `https://jingyufu.org/api/steam?endpoint=profile`
-- 应该返回 JSON 数据
-
-然后访问你的主页，Steam 部分应该正常加载了！
-
----
-
-## 🐛 故障排除
-
-### 问题1：API返回404
-- 确认 `api/steam.js` 文件在正确位置
-- 等待Vercel重新部署（约30秒）
-
-### 问题2：API返回500
-- 检查 Vercel Logs（Dashboard → Functions → 查看日志）
-- Steam API Key 可能有问题
-
-### 问题3：前端还是显示错误
-- 清除浏览器缓存
-- 确认 index.html 中的JavaScript使用了 `/api/steam` endpoint
-
----
-
-## 📊 API Endpoints
-
-你的API支持4个endpoints：
-
-- `/api/steam?endpoint=profile` - 获取个人信息
-- `/api/steam?endpoint=level` - 获取等级
-- `/api/steam?endpoint=games` - 获取所有游戏
-- `/api/steam?endpoint=recent` - 获取最近游玩游戏
-
----
-
-## 🎉 完成！
-
-部署后你的Steam integration应该完美工作，不会再有CORS问题了！
+状态码 400 表示参数不正确，405 表示请求方法不支持，503 表示服务器没有配置密钥，500 表示 Steam 请求失败。前端应在请求失败或数据不可用时保留本地内容。

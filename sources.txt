@@ -1,0 +1,29 @@
+﻿首屏布局参考  https://inferenciapodcast.com/#suscribete
+Bilibili  https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/bilibili.svg
+Steam  https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/steam.svg
+《彩虹六号：攻势》官网首屏无声视频，分别为开场与循环，已压缩成 r6-stage.mp4、r6-stage.webm。
+https://r6s.lv.game.qq.com/dis_kt_91b28193c927e2881bce0e787075f1f0_1786701975/0b53vya36aab3iafo3l7bnvonlwdx6xadpya.f0.mp4
+https://r6s.lv.game.qq.com/dis_kt_ff82556ad623e4c9dde288902a0c7b48_1786702002/0b53l4ajgaaa7qahxll6yfvoox6dsnpqbeya.f0.mp4
+鼠标交互早期参考  https://tympanus.net/codrops/2018/12/06/interactive-repulsion-effect-with-three-js/
+像素转场节奏参考  https://tympanus.net/codrops/2023/04/05/ideas-for-pixel-page-transitions/
+art-layout-1.svg、art-layout-2.svg、art-layout-3.svg 是分区版式示意图，不计入个人作品。
+arc.jpg  https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1808500/library_hero.jpg
+avatar.jpg  本人提供的工卡照 (4).jpg，原件保存在 pics 目录。
+chinese-OFL.txt  https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt
+chinese.woff2  https://fonts.gstatic.com/l/font?kit=k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaG3bCnYlVYRJLTZbQX9DAiQ&skey=cf0bb10b5602fdc3&v=v41
+end.jpg  https://web.hycdn.cn/endfield/official-v4/_next/static/media/share.dc935341.jpg
+english-OFL.txt  https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt
+english.woff2  https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2
+hunt-analysis.pdf  https://www.jingyufu.org/documents/GameLoopAnalysis.pdf
+hunt.jpg  https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594650/library_hero.jpg
+ink-logo.png  https://brokencigs.com/images/inkression/logo.png
+ink.gif  https://brokencigs.com/images/inkression/page-background.gif
+insomnia.gif  https://www.jingyufu.org/images/projects/rougelite.gif
+mech.png  https://media.zlongame.com/media/pictures/cn/mecharashi/img/page1/bg.png
+mortal.jpg  https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2584270/library_hero.jpg
+pixel-OFL.txt  https://raw.githubusercontent.com/google/fonts/main/ofl/geistpixel/OFL.txt
+pixel.woff2  https://fonts.gstatic.com/s/geistpixel/v1/CSRs4zxZluGGW3oyI0A_AN0hQBvYDU4hBmqoKzA8XT6i.woff2
+r6-analysis.pdf  https://www.jingyufu.org/documents/R6S_Game_Deconstruction.pdf
+r6-logo.png  https://game.gtimg.cn/images/r6/cp/a20260611gwsj/new/logo.png
+r6.jpg  https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359550/library_hero.jpg
+wuwa.jpg  https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3513350/library_hero.jpg

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+<defs>
+ <linearGradient id="a" x2=".3" y2="1"><stop stop-color="#222733"/><stop offset=".62" stop-color="#c0a589"/><stop offset="1" stop-color="#6e6260"/></linearGradient>
+ <radialGradient id="b"><stop stop-color="#ffdda4"/><stop offset="1" stop-color="#f3b782" stop-opacity="0"/></radialGradient>
+ <filter id="noise"><feTurbulence baseFrequency=".42" numOctaves="3" stitchTiles="stitch"/></filter>
+ <path id="t" d="M0 200v-74h-4v-12h3V90h2l3 13h3V69h-4L13 9 14 0l1 10 11 59h-4v34h4l2-13h2v24h3v12h-4v74z"/>
+ <g id="g"><use href="#t" x="0" y="44"/><use href="#t" x="29" y="9"/><use href="#t" x="52" y="53"/><path d="M-17 255v-78l20-33 29 21L47 88l22 51h27v116z"/></g>
+ <path id="pine" d="M0 0l-3 31 -3-4 1 12-6 12 5-1-9 22 6-4-11 24h40L10 68l6 5-10-24 6 3-9-24z"/>
+</defs>
+<path fill="url(#a)" d="M0 0h800v400H0z"/><circle fill="url(#b)" cx="524" cy="155" r="235"/><circle fill="#fce8bc" cx="524" cy="155" r="79"/>
+<path fill="#736769" d="M0 124l48 1 32 16 78-55 83 54 31-14 26 24 19-13 41 32 72 21 64 34 74-22 109-92 34 20 89-40v310H0z"/>
+<g fill="#5b5154"><use href="#g" transform="translate(375 104) scale(.63)"/><use href="#g" transform="translate(598 92) scale(.7)"/>
+<path d="M0 90l230 88 50 5 22 18 70-5 27 30 136-5 202-74 63-48v301H0z"/></g>
+<g fill="#342e33"><use href="#g" transform="translate(519 25)"/><use href="#t" transform="translate(476 76) scale(.9)"/><use href="#g" transform="translate(580 116) scale(.7)"/>
+<path d="M355 400l34-70 8-34 29-48 21-12-2-13 12-9v-10h50l28-22 101 33v11l41 22 19 30 104 29v93z"/>
+<path fill-rule="evenodd" d="M125 200h366v21c-70 0-82 33-82 101h-10c0-75-32-101-67-101-48 0-63 33-63 101h-10c0-66-26-101-95-101z"/></g>
+<path fill="#fda057" d="M537 143h2v9h-2zm8-1h2v9h-2zm15-13h2v11h-2zm14 32h2v6h-2zm-90 20h2v7h-2zm8-1h2v7h-2zm62-89h2v8h-2z"/>
+<g fill="#1b1b24"><use href="#pine" transform="translate(713 133) scale(2.1)"/><use href="#pine" transform="translate(736 150)"/><use href="#pine" transform="translate(786 63) scale(3)"/>
+<path d="M0 74l147 45 115 106 37 17 65 51 56 14 34 36 30 4 119-22 39-25 33-6 72-62 53-9v177H0z"/>
+<path d="M292 102l14 3 14-8-13 12zM357 135l8 2 9-5-8 8zM413 85l10 0 8-6-7 10zM478 101l10 3 8-9-8 11z"/></g>
+<path d="M0 0h800v400H0z" filter="url(#noise)" opacity=".16"/>
+</svg>

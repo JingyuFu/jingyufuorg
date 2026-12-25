@@ -1,0 +1,9 @@
+# Local API settings and deployment cache
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+# Local editor and system files
+.idea/
+.DS_Store
