@@ -61,15 +61,6 @@ const pop=(()=>{
       case 'site':
         title=tr('official');
         html=photo(p)+'<h3>'+tr(p.title)+'</h3>'+info(new URL(p.url).hostname)+actions(external(tr('visit'),p.url,true));break;
-      case 'piece':{
-        const item=pieces[i];title=tr(item.title);
-        const ids=workIds(item.type),at=ids.indexOf(i);
-        html=photo(item)+'<div class="piece-meta">'+tr(item.type)+(item.status?' · '+tr(item.status):'')+'</div><h3>'+tr(item.subject)+'</h3>'+
-          (item.sample?info(tr('artSoon')):item.description?info(tr(item.description)):item.status?info(tr(item.type==='demo'?'wait':'unwritten')):'')+
-          (item.links?.length?actions(item.links.map(([l,url],j)=>external(tr(l),url,!j)).join('')):'')+
-          (ids.length>1?'<div class="piece-step"><button data-act="switch|-1">‹ '+tr('prevWork')+'</button><span>'+(at+1)+' / '+ids.length+'</span><button data-act="switch|1">'+tr('nextWork')+' ›</button></div>':'');
-        break;
-      }
     }
     return {title,html,size}
   }
@@ -95,7 +86,7 @@ const pop=(()=>{
       y=r.bottom+gap;
       if(source.matches('.identity'))x=r.left;
     }else if(source.id==='scroll')y=r.top-h-gap;
-    else if(active==='resume'||source.matches('.work-card')||r.bottom+h+gap>innerHeight-safe&&r.top<h+gap){
+    else if(active==='resume'||r.bottom+h+gap>innerHeight-safe&&r.top<h+gap){
       x=(innerWidth-r.right>w+gap||r.left<w+gap&&xMid<innerWidth*.5)?r.right+gap:r.left-w-gap;
       if(active==='resume'&&r.right+w+gap<=innerWidth)x=r.right+gap;
       y=yMid-h/2;
@@ -117,33 +108,12 @@ const pop=(()=>{
     heading.textContent=title;
     body.innerHTML=html;body.scrollTop=0;
     $('#back').hidden=!stack.length;label('#back',tr('back'));
-    markWork();
     place()
-  }
-  function markWork(){
-    $$('.work-card.selected').forEach(el=>el.classList.remove('selected'));
-    if(pinned&&source&&active.startsWith('piece:'))source.classList.add('selected')
-  }
-  function switchWork(dir){
-    const currentId=+active.split(':')[1],ids=workIds(pieces[currentId].type);
-    const id=ids[(ids.indexOf(currentId)+dir+ids.length)%ids.length];
-    const next=locateWork(id);
-    if(!next)return;
-    source.classList.remove('selected');
-    source.setAttribute('aria-expanded','false');
-    source=next;source.setAttribute('aria-expanded','true');
-    active='piece:'+id;
-    const left=surface.style.left,top=surface.style.top;
-    paint();
-    // Keep the pager in reach on consecutive clicks.
-    surface.style.left=left;surface.style.top=top;
-    surface.style.top=Math.max(12,Math.min(parseFloat(top),innerHeight-surface.offsetHeight-12))+'px';
-    body.querySelector('[data-act="switch|'+dir+'"]')?.focus({preventScroll:true})
   }
   function pin(){
     if(!source)return;
     cancelTimers();
-    if(!pinned){pinned=true;surface.dataset.mode='pinned';markWork()}
+    if(!pinned){pinned=true;surface.dataset.mode='pinned'}
   }
   function show(el,explicit=false,keyboard=false){
     if(pinned&&!explicit)return;
@@ -159,13 +129,12 @@ const pop=(()=>{
       paint();
       surface.classList.add('shown')
     }
-    if(explicit)markWork();
     if(keyboard)surface.querySelector('.exit').focus({preventScroll:true})
   }
   function close(restore=false){
     cancelTimers();
     if(!source)return;
-    const old=source;old.classList.remove('selected');
+    const old=source;
     old.setAttribute('aria-expanded','false');source=null;pinned=false;
     surface.classList.remove('shown');surface.inert=true;
     if(restore&&old.isConnected)old.focus({preventScroll:true});
@@ -205,7 +174,6 @@ const pop=(()=>{
     if(!el)return;
     const [cmd,v]=el.dataset.act.split('|');
     if(cmd==='open')step(v);
-    else if(cmd==='switch')switchWork(+v);
     else if(cmd==='copy')copy();
     else if(cmd==='prev'||cmd==='next'){page=cmd==='prev'?1:2;paint();keepFocus()}
     else if(cmd==='zoom'){
@@ -266,9 +234,6 @@ const pop=(()=>{
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&source){e.preventDefault();close(true)}
     if(!source)return;
-    if(pinned&&active.startsWith('piece:')&&['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();switchWork(e.key==='ArrowLeft'?-1:1);return
-    }
     if(e.key==='Tab'&&!e.shiftKey&&e.target===source){e.preventDefault();$('.exit').focus()}
     if(surface.contains(e.target)&&active==='resume'){
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();page=e.key==='ArrowLeft'?1:2;paint()}
@@ -276,7 +241,6 @@ const pop=(()=>{
   });
   document.addEventListener('focusin',e=>{if(!pinned&&source&&e.target!==source&&!surface.contains(e.target)&&!e.target.closest('[data-pop]'))close()});
   window.addEventListener('resize',()=>pinned?place():close());
-  $('#works').addEventListener('scroll',()=>{if(source?.closest('#works'))pinned?place():close()},{passive:true});
   function prepare(root){
     root.querySelectorAll('[data-pop]').forEach(el=>{
       el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-controls','popover');

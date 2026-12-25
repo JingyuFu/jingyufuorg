@@ -29,7 +29,6 @@ function chooseTheme(mode){
 }
 function language(){
   document.documentElement.lang=lang?'en':'zh-CN';
-  document.title=lang?'Jingyu Fu | Systems & Combat Designer':'符景昱 | 系统策划与战斗策划';
   $$('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
   label('#lang',tr('language'));label('.exit',tr('close'));
   label('.track',tr('nav'+Math.max(0,current)));
@@ -72,6 +71,7 @@ function go(index,manual=true){
   if(index<0||index>=panels.length){if(!turning)bounce(index<0?80:-80);return}
   if(current===index)return;
   const old=current;current=index;
+  if(old===2)workFocus=null;
   elastic?.cancel();camera.style.translate='';
   if(manual)history.pushState(null,'','#'+panels[index].id);
   document.body.dataset.page=index;

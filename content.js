@@ -13,6 +13,7 @@ const wording = {
   degree:['计算机图形与游戏技术硕士','Master’s in Computer Graphics and Game Technology'],
   skills:['专业技能','Design skills'],
   index:['全部目录','Full index'],overview:['返回总览','Back to overview'],expand:['展开','View all'],
+  collapseWork:['收起详情','Close details'],
   overviewLabel:['作品总览','Overview'],prevWork:['上一件','Previous'],nextWork:['下一件','Next'],mock:['示意','Sample'],
   artSoon:['美术作品待补充，当前封面仅用于展示分区布局。','Artwork will be added later. This cover is a layout sample.'],
   artPending:['筹备中','Coming soon'],emptyArt:['个人作品待补充','No artwork added yet'],
